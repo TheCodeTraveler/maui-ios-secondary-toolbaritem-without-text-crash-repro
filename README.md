@@ -39,6 +39,6 @@ On Android (API 36) and Windows, an item without `Text` throws nothing.
 
 The same `Shell` and `NavigationPage` cases behave the same with .NET MAUI's `main` (`12.0.0-ci.main.26625.7`, commit `562b128`), checked on a Mac, not in CI.
 
-CI run: https://github.com/TheCodeTraveler/maui-ios-secondary-toolbaritem-without-text-crash-repro/actions/runs/51905549173
+CI run: https://github.com/TheCodeTraveler/maui-ios-secondary-toolbaritem-without-text-crash-repro/actions/runs/51913103218
 
 Versions: .NET SDK 11.0.100, workload set 11.0.100.1, Microsoft.Maui.Controls 11.0.20, Xcode 27.2, iOS 27.2 simulator.

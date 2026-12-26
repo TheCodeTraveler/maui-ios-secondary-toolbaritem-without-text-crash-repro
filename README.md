@@ -11,7 +11,7 @@ Showing that page throws `ArgumentNullException (Parameter 'title')` from `UIAct
 On a Mac with an iOS simulator:
 
 ```sh
-dotnet build -t:Run -f net11.0-ios -p:TargetFrameworks=net11.0-ios
+dotnet run -f net11.0-ios
 ```
 
 The app shows a start page, pushes a page with the item after 2 seconds, and ends.

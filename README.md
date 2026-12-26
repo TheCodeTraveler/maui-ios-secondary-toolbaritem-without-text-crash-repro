@@ -1,5 +1,7 @@
 # .NET MAUI: a secondary `ToolbarItem` without `Text` crashes on iOS and Mac Catalyst
 
+Reported as [dotnet/maui#42503](https://github.com/dotnet/maui/issues/42503).
+
 ```csharp
 page.ToolbarItems.Add(new ToolbarItem { IconImageSource = "dot.png", Order = ToolbarItemOrder.Secondary });
 ```

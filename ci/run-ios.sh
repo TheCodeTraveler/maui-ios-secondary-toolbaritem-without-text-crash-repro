@@ -21,12 +21,7 @@ while read -r leg case expected _; do
     log="results/ios-$case.log"
     SIMCTL_CHILD_REPRO_CASE="$case" xcrun simctl launch --console-pty --terminate-running-process "$device" "$bundle" < /dev/null > "$log" 2>&1 &
     launch=$!
-    for _ in $(seq 1 15); do
-        sleep 2
-        grep -aq "TOOLBARREPRO case=$case ALIVE" "$log" && break
-        kill -0 "$launch" 2> /dev/null || break
-    done
-    sleep 3
+    wait_for_outcome "$case" "$log" "$launch"
 
     state=running
     kill -0 "$launch" 2> /dev/null || state=ended

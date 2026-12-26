@@ -52,6 +52,10 @@ jobs:
       - name: Build
         run: dotnet build Repro.csproj -c Release ${{ matrix.build }}
 
+      - name: Keep the "quit unexpectedly" dialog out of the pictures
+        if: matrix.workload == 'maui-maccatalyst'
+        run: defaults write com.apple.CrashReporter DialogType none
+
       - name: Run every case
         run: bash ci/${{ matrix.script }}
 

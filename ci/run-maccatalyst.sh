@@ -17,12 +17,7 @@ while read -r leg case _ expected; do
     log="results/maccatalyst-$case.log"
     REPRO_CASE="$case" "$executable" $launch_options < /dev/null > "$log" 2>&1 &
     launch=$!
-    for _ in $(seq 1 15); do
-        sleep 2
-        grep -aq "TOOLBARREPRO case=$case ALIVE" "$log" && break
-        kill -0 "$launch" 2> /dev/null || break
-    done
-    sleep 3
+    wait_for_outcome "$case" "$log" "$launch"
 
     state=running
     kill -0 "$launch" 2> /dev/null || state=ended

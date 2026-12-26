@@ -18,6 +18,19 @@ workaround shell-empty-text                   ok                ok
 workaround navigation-empty-text              ok                ok
 "
 
+# wait_for_outcome <case> <log> <process id>: the first launch on a new simulator can take minutes
+wait_for_outcome() {
+    local after_exception=0
+    for _ in $(seq 1 90); do
+        sleep 2
+        grep -aq "TOOLBARREPRO case=$1 ALIVE" "$2" && break
+        kill -0 "$3" 2> /dev/null || break
+        grep -aq "FIRSTCHANCE" "$2" && after_exception=$((after_exception + 1))
+        [ "$after_exception" -ge 15 ] && break
+    done
+    sleep 3
+}
+
 # read_outcome <running|ended> <log>
 read_outcome() {
     local state="$1" log="$2" threw=no shown=no

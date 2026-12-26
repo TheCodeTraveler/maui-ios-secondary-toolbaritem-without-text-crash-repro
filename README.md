@@ -4,7 +4,7 @@
 page.ToolbarItems.Add(new ToolbarItem { IconImageSource = "dot.png", Order = ToolbarItemOrder.Secondary });
 ```
 
-Showing that page throws `ArgumentNullException (Parameter 'title')` from `UIAction.Create` in `ToolbarItemExtensions.CreateSecondaryPlatformAction`. `Text` is `null` by default, and the icon makes no difference. `Text = ""` avoids it.
+Showing that page throws `ArgumentNullException (Parameter 'title')` from `UIAction.Create` in `ToolbarItemExtensions.CreateSecondaryPlatformAction`. `Text` is `null` by default, and the icon makes no difference. An item whose `Text` is bound to a value that is still `null` does the same (checked locally on Mac Catalyst, not in CI). `Text = ""` avoids it.
 
 ## Run it
 
@@ -32,6 +32,8 @@ dotnet build Repro.csproj -c Release -f net11.0-ios -r iossimulator-arm64 -p:Tar
 | First page of a `NavigationPage` | Exception, the page never appears | Exception, the page never appears |
 | Control: item with `Text`, or a primary item without `Text` | No exception | No exception |
 | Workaround: `Text = ""` | No exception | No exception |
+
+In a `NavigationPage` push the exception comes out of `PushAsync`: uncaught, it ends the app on iOS, while on Mac Catalyst the app stays up without the page. In a `Shell` push it is thrown in a native callback, `WillShowViewController`.
 
 On Android (API 36) and Windows, an item without `Text` throws nothing.
 
